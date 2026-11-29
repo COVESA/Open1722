@@ -40,10 +40,12 @@ extern "C" {
 
 #include "avtp/acf/Checksum.h"
 
+#define MAX_PDU_SIZE 1500
+
 static void checksum_init(void **state)
 {
     (void)state;
-    uint8_t pdu[AVTP_CHECKSUM_HEADER_LEN];
+    uint8_t pdu[AVTP_CHECKSUM_HEADER_LEN + 1] = {0xFF, 0xFF, 0xFF, 0xFF, 0xAA};
     const uint8_t init_pdu[AVTP_CHECKSUM_HEADER_LEN] = {AVTP_ACF_TYPE_CHECKSUM << 1, 0, 0, 0};
 
     assert_int_equal(sizeof(Avtp_Checksum_t), AVTP_CHECKSUM_HEADER_LEN);
@@ -53,6 +55,7 @@ static void checksum_init(void **state)
     memset(pdu, 0xAA, sizeof(pdu));
     Avtp_Checksum_Init((Avtp_Checksum_t *)pdu);
     assert_memory_equal(init_pdu, pdu, sizeof(init_pdu));
+    assert_int_equal(pdu[sizeof(init_pdu)], 0xAA);
 }
 
 static void checksum_field_descriptors_cover_header(void **state)
@@ -81,6 +84,7 @@ static void checksum_field_descriptors_cover_header(void **state)
 static void checksum_fields(void **state)
 {
     (void)state;
+    const uint8_t expected[] = {0xEC, 0x01, 0xAB, 0xCD};
     uint8_t pdu[AVTP_CHECKSUM_HEADER_LEN];
     Avtp_Checksum_t *checksum = (Avtp_Checksum_t *)pdu;
 
@@ -97,6 +101,7 @@ static void checksum_fields(void **state)
                                    AVTP_CHECKSUM_FIELD_ACF_MSG_LENGTH),
                      1);
     assert_int_equal(Avtp_Checksum_GetChecksum(checksum), 0xABCD);
+    assert_memory_equal(pdu, expected, sizeof(expected));
 }
 
 static void checksum_create_message(void **state)
@@ -120,15 +125,16 @@ static void checksum_create_message(void **state)
 static void checksum_is_valid(void **state)
 {
     (void)state;
-    uint8_t pdu[AVTP_CHECKSUM_HEADER_LEN];
+    uint8_t pdu[MAX_PDU_SIZE];
     Avtp_Checksum_t *checksum = (Avtp_Checksum_t *)pdu;
 
-    assert_false(Avtp_Checksum_IsValid(NULL, sizeof(pdu)));
+    assert_false(Avtp_Checksum_IsValid(NULL, AVTP_CHECKSUM_HEADER_LEN));
 
+    memset(pdu, 0xAA, sizeof(pdu));
     Avtp_Checksum_CreateAcfMessage(checksum, 0xFFFF);
+    assert_true(Avtp_Checksum_IsValid(checksum, AVTP_CHECKSUM_HEADER_LEN));
+    assert_false(Avtp_Checksum_IsValid(checksum, AVTP_CHECKSUM_HEADER_LEN - 1));
     assert_true(Avtp_Checksum_IsValid(checksum, sizeof(pdu)));
-    assert_false(Avtp_Checksum_IsValid(checksum, sizeof(pdu) - 1));
-    assert_true(Avtp_Checksum_IsValid(checksum, sizeof(pdu) + 1));
 
     Avtp_AcfCommon_SetAcfMsgType((Avtp_AcfCommon_t *)checksum, AVTP_ACF_TYPE_CRC);
     assert_false(Avtp_Checksum_IsValid(checksum, sizeof(pdu)));
