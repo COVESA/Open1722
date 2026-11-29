@@ -20,6 +20,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Create West Workspace Directory
         run: mkdir west-ws && cp examples/acf-can/zephyr/west.yml west-ws/
 
