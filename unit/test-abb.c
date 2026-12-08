@@ -151,6 +151,25 @@ static void Test_Abb_GetReadSize(void **state)
     assert_int_equal(Avtp_Abb_GetReadSize(abb), 0xBFF);
 }
 
+static void Test_Abb_GetReadSizeInBytes(void **state)
+{
+    const struct {
+        uint16_t readSize;
+        uint32_t bytes;
+    } cases[] = {
+        {0x000, 0},    {0x001, 1},    {0x7FF, 2047},    {0x800, 1024},
+        {0x801, 1024}, {0x802, 2048}, {0xFFF, 2096128},
+    };
+    uint8_t msg[AVTP_ABB_HEADER_LEN];
+    Avtp_Abb_t *abb = (Avtp_Abb_t *)msg;
+
+    memset(msg, 0xFF, sizeof(msg));
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        Avtp_Abb_SetReadSize(abb, cases[i].readSize);
+        assert_int_equal(Avtp_Abb_GetReadSizeInBytes(abb), cases[i].bytes);
+    }
+}
+
 static void Test_Abb_GetSegmentNum(void **state)
 {
     const size_t msg_len = AVTP_ABB_HEADER_LEN + 4;
@@ -488,6 +507,7 @@ int main(void)
                                        cmocka_unit_test(Test_Abb_IsErr),
                                        cmocka_unit_test(Test_Abb_IsMs),
                                        cmocka_unit_test(Test_Abb_GetReadSize),
+                                       cmocka_unit_test(Test_Abb_GetReadSizeInBytes),
                                        cmocka_unit_test(Test_Abb_GetSegmentNum),
                                        cmocka_unit_test(Test_Abb_GetPayloadLength),
                                        cmocka_unit_test(Test_Abb_GetPayloadLength_NoPadding),
