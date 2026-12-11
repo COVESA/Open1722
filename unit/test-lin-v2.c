@@ -157,6 +157,7 @@ static void lin_v2_is_valid(void **state)
     assert_true(Avtp_LinV2_IsValid(lin, AVTP_LIN_V2_HEADER_LEN + sizeof(payload)));
     assert_false(Avtp_LinV2_IsValid(lin, AVTP_LIN_V2_HEADER_LEN - 1));
     assert_false(Avtp_LinV2_IsValid(lin, AVTP_LIN_V2_HEADER_LEN + sizeof(payload) - 1));
+    assert_true(Avtp_LinV2_IsValid(lin, sizeof(pdu)));
 
     Avtp_AcfCommon_SetAcfMsgType((Avtp_AcfCommon_t *)lin, AVTP_ACF_TYPE_LIN);
     assert_false(Avtp_LinV2_IsValid(lin, sizeof(pdu)));
@@ -183,16 +184,22 @@ static void lin_v2_create_message(void **state)
     Avtp_LinV2_t *lin = (Avtp_LinV2_t *)pdu;
 
     memset(pdu, 0xAA, sizeof(pdu));
-    Avtp_LinV2_CreateAcfMessage(lin, 7, 0x3F, 0x123456789ABCULL, payload, sizeof(payload));
+    Avtp_LinV2_CreateAcfMessage(lin, 2047, 0x3F, 0x123456789ABCULL, payload, sizeof(payload));
 
     assert_int_equal(Avtp_AcfCommon_GetAcfMsgType((Avtp_AcfCommon_t *)lin), AVTP_ACF_TYPE_LIN_V2);
-    assert_int_equal(Avtp_LinV2_GetLinBusId(lin), 7);
+    assert_int_equal(Avtp_LinV2_GetLinBusId(lin), 2047);
     assert_int_equal(Avtp_LinV2_GetLinIdentifier(lin), 0x3F);
     assert_int_equal(Avtp_LinV2_GetMessageTimestamp(lin), 0x123456789ABCULL);
     assert_memory_equal(Avtp_LinV2_GetPayload(lin), payload, sizeof(payload));
     assert_int_equal(Avtp_LinV2_GetPayloadLength(lin), sizeof(payload));
     assert_int_equal(Avtp_AcfCommon_GetAcfMsgLength((Avtp_AcfCommon_t *)lin), 6);
     assert_true(Avtp_LinV2_IsValid(lin, AVTP_LIN_V2_HEADER_LEN + sizeof(payload)));
+
+    memset(pdu, 0xAA, sizeof(pdu));
+    Avtp_LinV2_CreateAcfMessage(lin, 2048, 0x3F, 0x123456789ABCULL, payload, sizeof(payload));
+
+    assert_int_equal(Avtp_AcfCommon_GetAcfMsgType((Avtp_AcfCommon_t *)lin), AVTP_ACF_TYPE_LIN_V2);
+    assert_int_equal(Avtp_LinV2_GetLinBusId(lin), 0);
 }
 
 static void lin_v2_create_from_garbage(void **state)
