@@ -28,7 +28,7 @@
  */
 
 /**
- * @file This file contains functions for de-/serialization of the ACF_LIN_V2_V2
+ * @file This file contains functions for de-/serialization of the ACF_LIN_V2
  * message format. For details see IEEE Std. 1722-2025 chapter 9.4.5.
  */
 
@@ -55,7 +55,7 @@ extern "C" {
 #define SET_LIN_V2_FIELD(field, value)                                                             \
     (Avtp_SetField(Avtp_LinV2FieldDesc, AVTP_LIN_V2_FIELD_MAX, (uint8_t *)pdu, field, value))
 
-/** Length of ACF LIN header. */
+/** Length of ACF LIN V2 header. */
 #define AVTP_LIN_V2_HEADER_LEN (4 * AVTP_QUADLET_SIZE)
 
 /** ACF LIN V2 PDU. */
@@ -69,14 +69,14 @@ typedef enum {
     /* ACF common header fields */
     AVTP_LIN_V2_FIELD_ACF_MSG_TYPE = 0,
     AVTP_LIN_V2_FIELD_ACF_MSG_LENGTH,
-    /* ACF LIN header fields */
+    /* ACF LIN V2 header fields */
     AVTP_LIN_V2_FIELD_PAD,
     AVTP_LIN_V2_FIELD_MTV,
     AVTP_LIN_V2_FIELD_RSV,
-    AVTP_LIN_V2_FIELD_LIN_V2_BUS_ID,
+    AVTP_LIN_V2_FIELD_LIN_BUS_ID,
     AVTP_LIN_V2_FIELD_MESSAGE_TIMESTAMP,
-    AVTP_LIN_V2_FIELD_LIN_V2_RESERVED,
-    AVTP_LIN_V2_FIELD_LIN_V2_IDENTIFIER,
+    AVTP_LIN_V2_FIELD_RESERVED,
+    AVTP_LIN_V2_FIELD_LIN_IDENTIFIER,
     /* Count number of fields for bound checks */
     AVTP_LIN_V2_FIELD_MAX
 } Avtp_LinV2Fields_t;
@@ -88,14 +88,14 @@ static const Avtp_FieldDescriptor_t Avtp_LinV2FieldDesc[AVTP_LIN_V2_FIELD_MAX] =
     /* ACF common header fields */
     [AVTP_LIN_V2_FIELD_ACF_MSG_TYPE] = {.quadlet = 0, .offset = 0, .bits = 7},
     [AVTP_LIN_V2_FIELD_ACF_MSG_LENGTH] = {.quadlet = 0, .offset = 7, .bits = 9},
-    /* ACF LIN header fields */
+    /* ACF LIN V2 header fields */
     [AVTP_LIN_V2_FIELD_PAD] = {.quadlet = 0, .offset = 16, .bits = 2},
     [AVTP_LIN_V2_FIELD_MTV] = {.quadlet = 0, .offset = 18, .bits = 1},
     [AVTP_LIN_V2_FIELD_RSV] = {.quadlet = 0, .offset = 19, .bits = 2},
-    [AVTP_LIN_V2_FIELD_LIN_V2_BUS_ID] = {.quadlet = 0, .offset = 21, .bits = 11},
+    [AVTP_LIN_V2_FIELD_LIN_BUS_ID] = {.quadlet = 0, .offset = 21, .bits = 11},
     [AVTP_LIN_V2_FIELD_MESSAGE_TIMESTAMP] = {.quadlet = 1, .offset = 0, .bits = 64},
-    [AVTP_LIN_V2_FIELD_LIN_V2_RESERVED] = {.quadlet = 3, .offset = 0, .bits = 24},
-    [AVTP_LIN_V2_FIELD_LIN_V2_IDENTIFIER] = {.quadlet = 3, .offset = 24, .bits = 8},
+    [AVTP_LIN_V2_FIELD_RESERVED] = {.quadlet = 3, .offset = 0, .bits = 24},
+    [AVTP_LIN_V2_FIELD_LIN_IDENTIFIER] = {.quadlet = 3, .offset = 24, .bits = 8},
 };
 
 /**
@@ -129,7 +129,7 @@ OPEN1722_INLINE bool Avtp_LinV2_IsMtv(const Avtp_LinV2_t *const pdu)
  */
 OPEN1722_INLINE uint16_t Avtp_LinV2_GetLinBusId(const Avtp_LinV2_t *const pdu)
 {
-    return (uint16_t)GET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_V2_BUS_ID);
+    return (uint16_t)GET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_BUS_ID);
 }
 
 /**
@@ -141,7 +141,7 @@ OPEN1722_INLINE uint16_t Avtp_LinV2_GetLinBusId(const Avtp_LinV2_t *const pdu)
  */
 OPEN1722_INLINE uint8_t Avtp_LinV2_GetLinIdentifier(const Avtp_LinV2_t *const pdu)
 {
-    return (uint8_t)GET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_V2_IDENTIFIER);
+    return (uint8_t)GET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_IDENTIFIER);
 }
 
 /**
@@ -168,7 +168,7 @@ OPEN1722_INLINE void Avtp_LinV2_SetPad(Avtp_LinV2_t *pdu, uint8_t value)
 }
 
 /**
- * Set the MTV bit in an ACF LIN frame as specified in the IEEE 1722 Specification.
+ * Set the MTV bit in an ACF LIN V2 frame as specified in the IEEE 1722 Specification.
  *
  * @param pdu Pointer to the first bit of an 1722 ACF LIN V2 PDU.
  * @param mtv Value to set the MTV bit to.
@@ -187,7 +187,7 @@ OPEN1722_INLINE void Avtp_LinV2_SetMtv(Avtp_LinV2_t *pdu, bool mtv)
  */
 OPEN1722_INLINE void Avtp_LinV2_SetLinBusId(Avtp_LinV2_t *pdu, uint16_t value)
 {
-    SET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_V2_BUS_ID, value);
+    SET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_BUS_ID, value);
 }
 
 /**
@@ -199,7 +199,7 @@ OPEN1722_INLINE void Avtp_LinV2_SetLinBusId(Avtp_LinV2_t *pdu, uint16_t value)
  */
 OPEN1722_INLINE void Avtp_LinV2_SetLinIdentifier(Avtp_LinV2_t *pdu, uint8_t value)
 {
-    SET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_V2_IDENTIFIER, value);
+    SET_LIN_V2_FIELD(AVTP_LIN_V2_FIELD_LIN_IDENTIFIER, value);
 }
 
 /**
@@ -307,7 +307,7 @@ OPEN1722_INLINE void Avtp_LinV2_CreateAcfMessage(Avtp_LinV2_t *lin_pdu, uint16_t
                                                  uint8_t lin_identifier, uint64_t message_timestamp,
                                                  uint8_t *payload, uint16_t payload_length)
 {
-    // Initialize the ACF LIN header
+    // Initialize the ACF LIN V2 header
     Avtp_LinV2_Init(lin_pdu);
 
     // Copy the payload into the LIN V2 PDU
@@ -318,7 +318,7 @@ OPEN1722_INLINE void Avtp_LinV2_CreateAcfMessage(Avtp_LinV2_t *lin_pdu, uint16_t
     Avtp_LinV2_SetLinIdentifier(lin_pdu, lin_identifier);
     Avtp_LinV2_SetMessageTimestamp(lin_pdu, message_timestamp);
 
-    // Finalize the AVTP LIN Frame
+    // Finalize the ACF LIN V2 frame
     Avtp_LinV2_SetPayloadLength(lin_pdu, payload_length);
 }
 
