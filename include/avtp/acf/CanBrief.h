@@ -333,7 +333,7 @@ OPEN1722_INLINE const uint8_t *Avtp_CanBrief_GetPayload(const Avtp_CanBrief_t *c
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_CanBrief_SetPayload(Avtp_CanBrief_t *can_pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_CanBrief_SetPayload(Avtp_CanBrief_t *can_pdu, const uint8_t *payload,
                                               uint16_t payload_length)
 {
     memcpy(can_pdu->payload, payload, payload_length);
@@ -406,7 +406,7 @@ OPEN1722_INLINE void Avtp_CanBrief_Init(Avtp_CanBrief_t *pdu)
  * @param fdf CAN-FD format flag
  */
 OPEN1722_INLINE void Avtp_CanBrief_CreateAcfMessage(Avtp_CanBrief_t *pdu, uint32_t frame_id,
-                                                    uint8_t *payload, uint16_t payload_length,
+                                                    const uint8_t *payload, uint16_t payload_length,
                                                     bool fdf)
 {
     // Initialize the ACF CAN Brief header

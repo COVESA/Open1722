@@ -351,7 +351,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Can_GetPayload(const Avtp_Can_t *const can_p
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Can_SetPayload(Avtp_Can_t *can_pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Can_SetPayload(Avtp_Can_t *can_pdu, const uint8_t *payload,
                                          uint16_t payload_length)
 {
     memcpy(can_pdu->payload, payload, payload_length);
@@ -423,8 +423,9 @@ OPEN1722_INLINE void Avtp_Can_Init(Avtp_Can_t *pdu)
  * @param payload_length Length of the payload.
  * @param fdf CAN-FD format flag
  */
-OPEN1722_INLINE void Avtp_Can_CreateAcfMessage(Avtp_Can_t *pdu, uint32_t frame_id, uint8_t *payload,
-                                               uint16_t payload_length, bool fdf)
+OPEN1722_INLINE void Avtp_Can_CreateAcfMessage(Avtp_Can_t *pdu, uint32_t frame_id,
+                                               const uint8_t *payload, uint16_t payload_length,
+                                               bool fdf)
 {
     // Initialize the ACF CAN header
     Avtp_Can_Init(pdu);

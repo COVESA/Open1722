@@ -379,7 +379,7 @@ OPEN1722_INLINE const uint8_t *Avtp_FlexRay_GetPayload(const Avtp_FlexRay_t *con
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_FlexRay_SetPayload(Avtp_FlexRay_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_FlexRay_SetPayload(Avtp_FlexRay_t *pdu, const uint8_t *payload,
                                              uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
@@ -449,7 +449,7 @@ OPEN1722_INLINE void Avtp_FlexRay_Init(Avtp_FlexRay_t *pdu)
  * @param payload_length Length of the payload.
  */
 OPEN1722_INLINE void Avtp_FlexRay_CreateAcfMessage(Avtp_FlexRay_t *pdu, uint16_t frame_id,
-                                                   uint8_t cycle, uint8_t *payload,
+                                                   uint8_t cycle, const uint8_t *payload,
                                                    uint16_t payload_length)
 {
     // Initialize the ACF FlexRay header

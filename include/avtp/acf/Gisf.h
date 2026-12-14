@@ -428,7 +428,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Gisf_GetPayload(const Avtp_Gisf_t *const pdu
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Gisf_SetPayload(Avtp_Gisf_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Gisf_SetPayload(Avtp_Gisf_t *pdu, const uint8_t *payload,
                                           uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
@@ -498,7 +498,7 @@ OPEN1722_INLINE void Avtp_Gisf_Init(Avtp_Gisf_t *pdu)
  * @param payload_length Length of the payload.
  */
 OPEN1722_INLINE void Avtp_Gisf_CreateAcfMessage(Avtp_Gisf_t *pdu, uint16_t image_sensor_id,
-                                                uint8_t *payload, uint16_t payload_length)
+                                                const uint8_t *payload, uint16_t payload_length)
 {
     // Initialize the ACF GISF header
     Avtp_Gisf_Init(pdu);

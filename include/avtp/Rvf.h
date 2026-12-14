@@ -803,7 +803,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Rvf_GetPayload(const Avtp_Rvf_t *const pdu)
  * @param payload_length Length of the payload
  * @see Avtp_Rvf_SetPayload
  */
-OPEN1722_INLINE void Avtp_Rvf_SetPayload_V0(Avtp_RvfV0_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Rvf_SetPayload_V0(Avtp_RvfV0_t *pdu, const uint8_t *payload,
                                             uint16_t payload_length)
 {
     memcpy((uint8_t *)pdu + AVTP_RVF_HEADER_LEN_V0, payload, payload_length);
@@ -817,7 +817,7 @@ OPEN1722_INLINE void Avtp_Rvf_SetPayload_V0(Avtp_RvfV0_t *pdu, uint8_t *payload,
  * @param payload_length Length of the payload
  * @see Avtp_Rvf_SetPayload
  */
-OPEN1722_INLINE void Avtp_Rvf_SetPayload_V1(Avtp_RvfV1_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Rvf_SetPayload_V1(Avtp_RvfV1_t *pdu, const uint8_t *payload,
                                             uint16_t payload_length)
 {
     memcpy((uint8_t *)pdu + AVTP_RVF_HEADER_LEN_V1, payload, payload_length);
@@ -830,7 +830,8 @@ OPEN1722_INLINE void Avtp_Rvf_SetPayload_V1(Avtp_RvfV1_t *pdu, uint8_t *payload,
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Rvf_SetPayload(Avtp_Rvf_t *pdu, uint8_t *payload, uint16_t payload_length)
+OPEN1722_INLINE void Avtp_Rvf_SetPayload(Avtp_Rvf_t *pdu, const uint8_t *payload,
+                                         uint16_t payload_length)
 {
     if (Avtp_CommonStreamHeader_GetVersion((const Avtp_CommonStreamHeader_t *)pdu) ==
         AVTPDU_VERSION_1) {
@@ -1187,7 +1188,7 @@ OPEN1722_INLINE const uint8_t *Avtp_RvfRawHeader_GetPayload(const Avtp_RvfRawHea
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_RvfRawHeader_SetPayload(Avtp_RvfRawHeader_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_RvfRawHeader_SetPayload(Avtp_RvfRawHeader_t *pdu, const uint8_t *payload,
                                                   uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);

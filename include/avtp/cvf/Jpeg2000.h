@@ -269,7 +269,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Jpeg2000_GetPayload(const Avtp_Jpeg2000_t *c
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Jpeg2000_SetPayload(Avtp_Jpeg2000_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Jpeg2000_SetPayload(Avtp_Jpeg2000_t *pdu, const uint8_t *payload,
                                               uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);

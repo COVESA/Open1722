@@ -127,7 +127,8 @@ OPEN1722_INLINE const uint8_t *Avtp_Gpc_GetPayload(const Avtp_Gpc_t *const pdu)
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Gpc_SetPayload(Avtp_Gpc_t *pdu, uint8_t *payload, uint16_t payload_length)
+OPEN1722_INLINE void Avtp_Gpc_SetPayload(Avtp_Gpc_t *pdu, const uint8_t *payload,
+                                         uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
 }
@@ -189,7 +190,7 @@ OPEN1722_INLINE void Avtp_Gpc_Init(Avtp_Gpc_t *pdu)
  * @param payload_length Length of the payload.
  */
 OPEN1722_INLINE void Avtp_Gpc_CreateAcfMessage(Avtp_Gpc_t *pdu, uint64_t gpc_msg_id,
-                                               uint8_t *payload, uint16_t payload_length)
+                                               const uint8_t *payload, uint16_t payload_length)
 {
     // Initialize the ACF GPC header
     Avtp_Gpc_Init(pdu);

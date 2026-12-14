@@ -120,7 +120,7 @@ OPEN1722_INLINE const uint8_t *Avtp_H264_GetPayload(const Avtp_H264_t *const pdu
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_H264_SetPayload(Avtp_H264_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_H264_SetPayload(Avtp_H264_t *pdu, const uint8_t *payload,
                                           uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
