@@ -232,7 +232,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Sensor_GetPayload(const Avtp_Sensor_t *const
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Sensor_SetPayload(Avtp_Sensor_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Sensor_SetPayload(Avtp_Sensor_t *pdu, const uint8_t *payload,
                                             uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
@@ -311,7 +311,7 @@ OPEN1722_INLINE void Avtp_Sensor_Init(Avtp_Sensor_t *pdu)
  * @param payload_length Length of the payload.
  */
 OPEN1722_INLINE void Avtp_Sensor_CreateAcfMessage(Avtp_Sensor_t *pdu, uint8_t num_sensors,
-                                                  uint8_t sz, uint8_t *payload,
+                                                  uint8_t sz, const uint8_t *payload,
                                                   uint16_t payload_length)
 {
     // Initialize the ACF Sensor header

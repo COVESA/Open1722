@@ -427,7 +427,7 @@ OPEN1722_INLINE const uint8_t *Avtp_CanXl_GetPayload(const Avtp_CanXl_t *const p
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_CanXl_SetPayload(Avtp_CanXl_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_CanXl_SetPayload(Avtp_CanXl_t *pdu, const uint8_t *payload,
                                            uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
@@ -499,7 +499,7 @@ OPEN1722_INLINE void Avtp_CanXl_Init(Avtp_CanXl_t *pdu)
  */
 OPEN1722_INLINE void Avtp_CanXl_CreateAcfMessage(Avtp_CanXl_t *pdu, uint16_t priority_id,
                                                  uint32_t acceptance_field, uint8_t sdt,
-                                                 uint8_t *payload, uint16_t payload_length)
+                                                 const uint8_t *payload, uint16_t payload_length)
 {
     // Initialize the ACF CAN XL header
     Avtp_CanXl_Init(pdu);

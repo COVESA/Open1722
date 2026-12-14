@@ -421,7 +421,8 @@ OPEN1722_INLINE const uint8_t *Avtp_Abb_GetPayload(const Avtp_Abb_t *const pdu)
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Abb_SetPayload(Avtp_Abb_t *pdu, uint8_t *payload, uint16_t payload_length)
+OPEN1722_INLINE void Avtp_Abb_SetPayload(Avtp_Abb_t *pdu, const uint8_t *payload,
+                                         uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
 }
@@ -491,7 +492,7 @@ OPEN1722_INLINE void Avtp_Abb_Init(Avtp_Abb_t *pdu)
  * @param payload_length Length of the payload.
  */
 OPEN1722_INLINE void Avtp_Abb_CreateAcfMessage(Avtp_Abb_t *pdu, uint16_t byte_bus_id, bool op,
-                                               uint8_t transaction_num, uint8_t *payload,
+                                               uint8_t transaction_num, const uint8_t *payload,
                                                uint16_t payload_length)
 {
     // Initialize the ACF ABB header
