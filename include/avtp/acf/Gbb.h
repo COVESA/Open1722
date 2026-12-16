@@ -274,6 +274,24 @@ OPEN1722_INLINE uint16_t Avtp_Gbb_GetReadSize(const Avtp_Gbb_t *const pdu)
 }
 
 /**
+ * Returns the value of the read_size field from an ACF_GBB read request in bytes.
+ * If bit 11 is set, bits 10:0 count KiB, and 0 also means 1 KiB but forbids segmentation.
+ *
+ * @param pdu Pointer to an ACF_GBB message.
+ * @returns The value of the read_size field in bytes.
+ */
+OPEN1722_INLINE uint32_t Avtp_Gbb_GetReadSizeInBytes(const Avtp_Gbb_t *const pdu)
+{
+    uint16_t readSize = Avtp_Gbb_GetReadSize(pdu);
+    uint32_t count = (uint32_t)(readSize & 0x7FF);
+
+    if ((readSize & 0x800) == 0) {
+        return count;
+    }
+    return (count == 0 ? 1 : count) * 1024;
+}
+
+/**
  * Returns the value of the read_size/segment_num field from an ACF_GBB message header.
  *
  * @param pdu Pointer to an ACF_GBB message.
