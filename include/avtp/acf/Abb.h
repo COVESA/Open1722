@@ -264,6 +264,10 @@ OPEN1722_INLINE uint16_t Avtp_Abb_GetReadSize(const Avtp_Abb_t *const pdu)
  * Returns the value of the read_size field from an ACF_ABB read request in bytes.
  * If bit 11 is set, bits 10:0 count KiB, and 0 also means 1 KiB but forbids segmentation.
  *
+ * Precondition: the caller must have checked that the message is a read request, i.e. that
+ * Avtp_Abb_IsOp() and Avtp_Abb_IsRsp() both return false. Otherwise the field does not hold a
+ * read_size and the returned value is meaningless.
+ *
  * @param pdu Pointer to an ACF_ABB message.
  * @returns The value of the read_size field in bytes.
  */
