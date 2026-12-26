@@ -232,7 +232,7 @@ OPEN1722_INLINE const uint8_t *Avtp_LinV2_GetPayload(const Avtp_LinV2_t *const l
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_LinV2_SetPayload(Avtp_LinV2_t *lin_pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_LinV2_SetPayload(Avtp_LinV2_t *lin_pdu, const uint8_t *payload,
                                            uint16_t payload_length)
 {
     memcpy(lin_pdu->payload, payload, payload_length);
@@ -305,7 +305,7 @@ OPEN1722_INLINE void Avtp_LinV2_Init(Avtp_LinV2_t *pdu)
  */
 OPEN1722_INLINE void Avtp_LinV2_CreateAcfMessage(Avtp_LinV2_t *lin_pdu, uint16_t lin_bus_id,
                                                  uint8_t lin_identifier, uint64_t message_timestamp,
-                                                 uint8_t *payload, uint16_t payload_length)
+                                                 const uint8_t *payload, uint16_t payload_length)
 {
     // Initialize the ACF LIN V2 header
     Avtp_LinV2_Init(lin_pdu);
