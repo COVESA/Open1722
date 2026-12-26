@@ -328,7 +328,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Most_GetPayload(const Avtp_Most_t *const pdu
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Most_SetPayload(Avtp_Most_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Most_SetPayload(Avtp_Most_t *pdu, const uint8_t *payload,
                                           uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
@@ -402,8 +402,8 @@ OPEN1722_INLINE void Avtp_Most_Init(Avtp_Most_t *pdu)
  */
 OPEN1722_INLINE void Avtp_Most_CreateAcfMessage(Avtp_Most_t *pdu, uint16_t device_id,
                                                 uint8_t fblock_id, uint8_t inst_id,
-                                                uint16_t func_id, uint8_t op_type, uint8_t *payload,
-                                                uint16_t payload_length)
+                                                uint16_t func_id, uint8_t op_type,
+                                                const uint8_t *payload, uint16_t payload_length)
 {
     // Initialize the ACF Most header
     Avtp_Most_Init(pdu);

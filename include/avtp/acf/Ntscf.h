@@ -461,7 +461,7 @@ OPEN1722_INLINE const uint8_t *Avtp_Ntscf_GetPayload(const Avtp_Ntscf_t *const p
  * @param payload_length Length of the payload.
  * @see Avtp_Ntscf_SetPayload
  */
-OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V0(Avtp_NtscfV0_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V0(Avtp_NtscfV0_t *pdu, const uint8_t *payload,
                                               uint16_t payload_length)
 {
     memcpy((uint8_t *)pdu + AVTP_NTSCF_HEADER_LEN_V0, payload, payload_length);
@@ -475,7 +475,7 @@ OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V0(Avtp_NtscfV0_t *pdu, uint8_t *payl
  * @param payload_length Length of the payload.
  * @see Avtp_Ntscf_SetPayload
  */
-OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V1(Avtp_NtscfV1_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V1(Avtp_NtscfV1_t *pdu, const uint8_t *payload,
                                               uint16_t payload_length)
 {
     memcpy((uint8_t *)pdu + AVTP_NTSCF_HEADER_LEN_V1, payload, payload_length);
@@ -488,7 +488,7 @@ OPEN1722_INLINE void Avtp_Ntscf_SetPayload_V1(Avtp_NtscfV1_t *pdu, uint8_t *payl
  * @param payload Pointer to the payload byte array.
  * @param payload_length Length of the payload.
  */
-OPEN1722_INLINE void Avtp_Ntscf_SetPayload(Avtp_Ntscf_t *pdu, uint8_t *payload,
+OPEN1722_INLINE void Avtp_Ntscf_SetPayload(Avtp_Ntscf_t *pdu, const uint8_t *payload,
                                            uint16_t payload_length)
 {
     if (Avtp_AlternativeHeader_GetVersion((const Avtp_AlternativeHeader_t *)pdu) ==

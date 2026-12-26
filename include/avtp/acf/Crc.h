@@ -194,7 +194,8 @@ OPEN1722_INLINE const uint8_t *Avtp_Crc_GetPayload(const Avtp_Crc_t *const pdu)
  * @param payload Pointer to the payload byte array
  * @param payload_length Length of the payload
  */
-OPEN1722_INLINE void Avtp_Crc_SetPayload(Avtp_Crc_t *pdu, uint8_t *payload, uint16_t payload_length)
+OPEN1722_INLINE void Avtp_Crc_SetPayload(Avtp_Crc_t *pdu, const uint8_t *payload,
+                                         uint16_t payload_length)
 {
     memcpy(pdu->payload, payload, payload_length);
 }
