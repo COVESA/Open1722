@@ -83,6 +83,7 @@ if (NOT (DEFINED ENV{ZEPHYR_BASE}))
     add_custom_target(unittests)
     add_subdirectory(unit EXCLUDE_FROM_ALL)
     add_subdirectory(bench EXCLUDE_FROM_ALL)
+    add_subdirectory(perf EXCLUDE_FROM_ALL)
 
     install(DIRECTORY include/ DESTINATION include)
     install(TARGETS open1722 EXPORT Open1722Targets DESTINATION lib)
